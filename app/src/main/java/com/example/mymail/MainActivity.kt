@@ -2,6 +2,7 @@ package com.example.mymail
 
 import android.annotation.SuppressLint
 import android.os.Bundle
+import android.view.View
 import android.widget.ArrayAdapter
 import android.widget.ImageView
 import android.widget.Spinner
@@ -14,6 +15,8 @@ import androidx.core.view.GravityCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.drawerlayout.widget.DrawerLayout
+import androidx.fragment.app.Fragment
+import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.navigation.NavigationView
 
 class MainActivity : AppCompatActivity() {
@@ -23,12 +26,11 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
 
+        val toolbar: MaterialToolbar = findViewById(R.id.toolbar)
         val drawerLayout: DrawerLayout = findViewById(R.id.main)
         val navView: NavigationView = findViewById(R.id.nav_view)
         val header = navView.getHeaderView(0)
         val botonMenu: ImageView = findViewById(R.id.AbrirMenu)
-        val texto: TextView = findViewById(R.id.TituloToolBar)
-        val textSec : TextView = findViewById(R.id.TextoSec)
         val spiner : Spinner =  header.findViewById(R.id.spinerCorreo)
 
         // Lista de opciones
@@ -43,8 +45,9 @@ class MainActivity : AppCompatActivity() {
 
 
         //Poner pantalla default
-        texto.text = "Inbox"
-        textSec.text = "Inbox"
+        supportFragmentManager.beginTransaction()
+            .replace(R.id.fragment_container, InBox())
+            .commit()
 
         botonMenu.setOnClickListener {
             drawerLayout.openDrawer(GravityCompat.START) // abre el menú lateral
@@ -57,24 +60,28 @@ class MainActivity : AppCompatActivity() {
 
             when (item.itemId) {
                 R.id.Inbox -> {
-                    texto.text = "Inbox"
-                    textSec.text = "Inbox"
+                    cambiarFragment(InBox())
                 }
                 R.id.OutBox -> {
-                    texto.text = "OutBox"
-                    textSec.text = "OutBox"
+                    cambiarFragment(OutBox())
                 }
                 R.id.Trash -> {
-                    texto.text = "Trash"
-                    textSec.text = "Trash"
+                    cambiarFragment(Trash())
                 }
                 R.id.Spam -> {
-                    texto.text = "Spam"
-                    textSec.text = "Spam"
+                    cambiarFragment(Spam())
                 }
             }
             true  // importante, indica que el click fue manejado
         }
+    }
+
+    // Función para cambiar fragment desde Activity
+    fun cambiarFragment(fragment: Fragment) {
+        supportFragmentManager.beginTransaction()
+            .replace(R.id.fragment_container, fragment)
+            .addToBackStack(null)
+            .commit()
     }
 
 }
