@@ -71,6 +71,9 @@ class MainActivity : AppCompatActivity() {
                 R.id.Spam -> {
                     cambiarFragment(Spam())
                 }
+                R.id.JetPack -> {
+                    cambiarFragment(ComposeFragment())
+                }
             }
             true  // importante, indica que el click fue manejado
         }

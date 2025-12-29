@@ -25,4 +25,10 @@
         android:icon="@drawable/outline_info_24"
         android:iconTint="@color/gray"
         android:title="Trash" />
+
+    <item
+        android:id="@+id/JetPack"
+        android:icon="@drawable/outline_drone_2_24"
+        android:iconTint="@color/gray"
+        android:title="JetPack" />
 </menu>
